@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест по оценке</title>
+<meta name="claude:search" content="Тренажёр с вопросами по оценочной деятельности в Казахстане: закон, требования к отчёту и стандарты оценки. Человек выбирает темы, учится с пояснениями и ссылками на пункты или сдаёт экзамен с таймером и разбором ошибок. Белая страница с синим акцентом. Тестовик, квиз, подготовка к экзамену оценщика.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#f0f0f5);--mut:light-dark(#5c5f69,#a7aabb);--line:light-dark(#d5d7de,#343749);--soft:light-dark(#f1f2f5,#191b2a);--acc:light-dark(#1d2bd8,#93a0ff);--on:light-dark(#fff,#0d0e18);--ok:light-dark(#0b6b47,#6bd6a6);--okbg:light-dark(#e2f4eb,#12301f);--no:light-dark(#b3261e,#ff9d94);--nobg:light-dark(#fce9e7,#3a1815)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main,footer{max-width:1000px;margin:auto;padding:clamp(20px,4vw,44px) max(5vw,16px)}
+footer{padding-top:0;color:var(--mut);font-size:14px}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.12;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}p{margin:0 0 14px;max-width:66ch}
+h1:focus,h2:focus{outline:0}
+button,select{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.txt{border:0;background:none;color:var(--acc);padding-inline:0;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.mut{color:var(--mut)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 34px;border-radius:12px;overflow:hidden}
+.modes section{padding:24px;background:var(--soft);display:flex;flex-direction:column;align-items:flex-start}
+.modes section:last-child{background:light-dark(#1d2bd8,#232c86);color:#fff}
+.modes p{flex:1}.modes section:last-child button{background:#fff;color:#14110f;border-color:#fff}
+.modes section:last-child :focus-visible{outline-color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}.opts label{font-size:14px;display:grid;gap:4px}
+.topics{list-style:none;margin:8px 0 22px;padding:0;border-top:1px solid var(--line)}
+.topics label{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(60px,180px) 60px;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.num{font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+.quiz{max-width:760px;margin:auto}.quiz .bar{margin:12px 0 26px}
+.time{font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}.low{color:var(--no)}
+.ans{display:grid;gap:10px;margin:22px 0}
+.ans button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;text-align:left;padding:13px 16px;min-height:54px}
+.ans b{color:var(--mut);font-weight:600}
+.ans .sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--soft)}
+.ans .ok{background:var(--okbg);border-color:var(--ok);opacity:1}.ans .no{background:var(--nobg);border-color:var(--no);opacity:1}
+.ans small{display:block;font-size:14px;font-weight:600}.ok small{color:var(--ok)}.no small{color:var(--no)}
+.why{background:var(--soft);border-radius:10px;padding:16px 18px;margin-bottom:20px}.why p:last-child{margin:0;font-size:14px;color:var(--mut)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:28px 0}
+.map button{padding:0}.map .done{background:var(--soft);border-color:var(--mut);font-weight:600}.map [aria-current=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.ask{border:2px solid var(--acc);border-radius:10px;padding:18px;margin:20px 0}
+.big{font:500 clamp(60px,12vw,104px)/1 Spectral,Georgia,serif;font-variant-numeric:lining-nums}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;margin-bottom:34px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 90px 54px;gap:12px;align-items:center;padding:7px 0}
+.rev{border-top:1px solid var(--line);padding:20px 0}.rev h3{font-size:17px;margin:0 0 8px;line-height:1.4}.rev p{margin-bottom:6px}
+@media(max-width:640px){.modes,.res{grid-template-columns:minmax(0,1fr)}.topics label{grid-template-columns:24px minmax(0,1fr) 54px}.topics .bar{display:none}.modes section{padding:20px}}
+</style></head><body>
+<main id="app"><h1>Тест по оценке</h1><p>Загружаем вопросы…</p></main>
+<footer>Неофициальный тренажёр, не заменяет текст нормативных актов. Вопросы составлены по Закону РК от 10 января 2018 года № 133-VI и приказам Министра финансов РК № 501 и № 519 с изменениями по 11 августа 2026 года.</footer>
+<script src="questions.js"></script>
+<script>{
+const $=s=>document.querySelector(s),app=$('#app'),KEY='ocenka-test-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const Q={};QUESTIONS.forEach(([id,t,q,a,why,src])=>Q[id]={id,t,q,a,why,src});
+const ids=Object.keys(Q).map(Number);
+// S.stat[id]=1 верно в последний раз, 0 ошибка; S.run — текущая попытка
+const fresh=()=>({topics:TOPICS.map((_,i)=>i),n:30,min:40,pass:70,stat:{},best:null,run:null});
+let S=fresh(),clock=0,ask='';
+const load=d=>{if(d&&d.stat)S={...fresh(),...d};if(S.run&&S.run.items.some(x=>!Q[x.id]))S.run=null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>ids.filter(i=>S.topics.includes(Q[i].t));
+const wrong=()=>ids.filter(i=>S.stat[i]===0);
+const word=(n,a,b,c)=>{const d=n%10,h=n%100;return n+' '+(d==1&&h!=11?a:d>1&&d<5&&(h<12||h>14)?b:c)};
+const vq=n=>word(n,'вопрос','вопроса','вопросов');
+const good=x=>x.pick===0;
+const bar=(v,m)=>`<span class="bar"><i style="width:${m?v/m*100:0}%"></i></span>`;
+// Поровну из каждой выбранной темы
+function pickExam(n){const g=S.topics.map(t=>mix(ids.filter(i=>Q[i].t===t))),out=[];while(out.length<n&&g.some(x=>x.length))for(const x of mix(g))if(x.length&&out.length<n)out.push(x.pop());return mix(out)}
+function start(mode,list){S.run={mode,items:list.map(id=>({id,ord:mix([0,1,2,3]),pick:null})),i:0,end:mode==='exam'?Date.now()+S.min*6e4:0,done:false};ask='';show()}
+function finish(){const r=S.run;if(!r||r.done)return;r.done=true;ask='';if(r.mode==='exam'){r.items.forEach(x=>S.stat[x.id]=good(x)?1:0);r.passMark=S.pass;const p=pct(r);if(S.best===null||p>S.best)S.best=p}show()}
+const pct=r=>Math.floor(r.items.filter(good).length/r.items.length*100);
+const opts=(id,label,vals,cur,f)=>`<label for="${id}">${label}<select id="${id}">${vals.map(v=>`<option value="${v}"${v==cur?' selected':''}>${f(v)}</option>`).join('')}</select></label>`;
+
+function home(){
+ const p=pool(),w=wrong(),n=Math.min(S.n,p.length);
+ app.innerHTML=`<h1 tabindex="-1">Тест по оценке</h1><p>${vq(ids.length)} по закону, требованиям к отчёту и стандартам оценки Казахстана. В каждом один верный ответ.</p>
+ <div class="modes"><section><h2>Обучение</h2><p>После каждого ответа видно, верный ли он, почему и в каком пункте это написано. Без времени.</p><button class="pri" id="learn"${p.length?'':' disabled'}>Учить ${vq(p.length)}</button></section>
+ <section><h2>Экзамен</h2><p>Ответы и разбор ошибок откроются в конце.${S.best===null?'':` Лучший результат: ${S.best}%.`}</p><div class="opts">${opts('n','Вопросов',[10,20,30,50],S.n,v=>v)}${opts('min','Время',[10,20,40,60],S.min,v=>v+' мин')}${opts('pass','Порог',[50,60,70,80,90],S.pass,v=>v+'%')}</div><button id="exam"${p.length?'':' disabled'}>Начать: ${vq(n)}</button></section></div>
+ ${w.length?`<div class="row sp ask"><span>Ошибок к повторению: <b>${w.length}</b></span><button id="fix">Повторить ошибки</button></div>`:''}
+ <div class="row sp"><h2>Темы</h2><button class="txt" id="all">${S.topics.length===TOPICS.length?'Снять все':'Выбрать все'}</button></div>
+ ${p.length?'':'<p role="status">Выберите хотя бы одну тему, чтобы начать.</p>'}
+ <ul class="topics">${TOPICS.map((t,i)=>{const a=ids.filter(x=>Q[x].t===i),k=a.filter(x=>S.stat[x]===1).length;return`<li><label for="t${i}"><input type="checkbox" id="t${i}" data-t="${i}"${S.topics.includes(i)?' checked':''}><span>${t}</span>${bar(k,a.length)}<span class="num" aria-label="верно ${k} из ${a.length}">${k} / ${a.length}</span></label></li>`}).join('')}</ul>
+ <p class="mut">Числа справа показывают, на сколько вопросов вы ответили верно в последний раз. Прогресс хранится только в этом браузере.</p>
+ ${Object.keys(S.stat).length?(ask==='reset'?`<div class="ask"><p>Удалить весь прогресс и лучший результат?</p><div class="row"><button id="resetyes">Удалить</button><button id="askno">Оставить</button></div></div>`:'<button class="txt" id="reset">Сбросить прогресс</button>'):''}`;
+}
+function quiz(){
+ const r=S.run,x=r.items[r.i],q=Q[x.id],ex=r.mode==='exam',shown=!ex&&x.pick!==null,left=r.items.filter(y=>y.pick===null).length,last=r.i===r.items.length-1;
+ app.innerHTML=`<div class="quiz"><div class="row sp"><span>Вопрос ${r.i+1} из ${r.items.length}</span>${ex?'<span class="time" id="time" role="timer"></span>':`<span class="mut">Верно: ${r.items.filter(good).length}</span>`}<button class="txt" id="stop">${ex?'Прервать':'На главную'}</button></div>${bar(r.items.length-left,r.items.length)}
+ ${ask==='stop'?`<div class="ask"><p>Прервать экзамен? Ответы не сохранятся.</p><div class="row"><button id="stopyes">Прервать</button><button id="askno" class="pri">Продолжить экзамен</button></div></div>`:''}
+ <p class="mut">${TOPICS[q.t]} · № ${q.id}</p><h2 tabindex="-1">${esc(q.q)}</h2>
+ <div class="ans">${x.ord.map((o,k)=>{const c=shown?(o===0?'ok':o===x.pick?'no':''):x.pick===o?'sel':'';return`<button data-o="${o}" class="${c}" aria-pressed="${x.pick===o}"${shown?' disabled':''}><b>${k+1}</b><span>${esc(q.a[o])}${c==='ok'?'<small>Верный ответ</small>':c==='no'?'<small>Ваш ответ</small>':''}</span></button>`}).join('')}</div>
+ ${shown?`<div class="why" role="status"><p><b>${good(x)?'Верно.':'Неверно.'}</b> ${esc(q.why)}</p><p>${esc(q.src)}</p></div>`:''}
+ <div class="row sp"><button id="prev"${r.i?'':' disabled'}>Назад</button>${last&&(ex||!left)?`<button class="pri" id="end">${ex?'Завершить экзамен':'Показать итог'}</button>`:`<button class="${ex||shown?'pri':''}" id="next"${last?' disabled':''}>${ex||shown?'Дальше':'Пропустить'}</button>`}</div>
+ ${ask==='end'?`<div class="ask" role="alert"><p>Без ответа: ${vq(left)}. Они засчитаются как ошибки.</p><div class="row"><button id="endyes">Всё равно завершить</button><button id="askno" class="pri">Вернуться к вопросам</button></div></div>`:''}
+ ${ex?`<div class="map" aria-label="Все вопросы">${r.items.map((y,i)=>`<button data-i="${i}" class="${y.pick===null?'':'done'}" aria-label="Вопрос ${i+1}${y.pick===null?', без ответа':', есть ответ'}" aria-current="${i===r.i}">${i+1}</button>`).join('')}</div>${last?'':'<button id="end">Завершить экзамен</button>'}`:''}</div>`;
+ tick();
+}
+function result(){
+ const r=S.run,k=r.items.filter(good).length,p=pct(r),ex=r.mode==='exam',bad=r.items.filter(x=>!good(x));
+ app.innerHTML=`<div class="res"><div><h1 tabindex="-1">${ex?(p>=r.passMark?'Экзамен сдан':'Экзамен не сдан'):'Обучение завершено'}</h1><div class="big">${p}%</div><p>Верно ${k} из ${r.items.length}.${ex?` Проходной балл ${r.passMark}%.`:''}</p><div class="row"><button class="pri" id="home">На главную</button>${bad.length?'<button id="fixrun">Повторить ошибки</button>':''}</div></div>
+ <div>${TOPICS.map((t,i)=>{const a=r.items.filter(x=>Q[x.id].t===i),g=a.filter(good).length;return a.length?`<div class="tr"><span>${t}</span>${bar(g,a.length)}<span class="num">${g} / ${a.length}</span></div>`:''}).join('')}</div></div>
+ ${bad.length?`<h2>Разбор ошибок</h2>${bad.map(x=>{const q=Q[x.id];return`<div class="rev"><h3>${esc(q.q)}</h3><p style="color:var(--no)">Ваш ответ: ${x.pick===null?'нет ответа':esc(q.a[x.pick])}</p><p style="color:var(--ok)">Верный ответ: ${esc(q.a[0])}</p><p>${esc(q.why)}</p><p class="mut">${esc(q.src)} · № ${q.id}</p></div>`}).join('')}`:'<p>Ошибок нет.</p>'}`;
+}
+function tick(){const r=S.run,e=$('#time');if(!r||r.done||r.mode!=='exam')return;const s=Math.ceil((r.end-Date.now())/1000);if(s<=0)return finish();if(e){e.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');e.classList.toggle('low',s<300)}}
+function show(focus=true){save();clearInterval(clock);const r=S.run;if(!r)home();else if(r.done)result();else{quiz();if(S.run&&!S.run.done&&r.mode==='exam')clock=setInterval(tick,500)}
+ if(focus){scrollTo(0,0);app.querySelector('[tabindex="-1"]')?.focus({preventScroll:true})}}
+function keep(id){show(false);document.getElementById(id)?.focus({preventScroll:true})}
+function pick(o){const r=S.run,x=r.items[r.i];if(r.mode!=='exam'){if(x.pick!==null)return;x.pick=o;S.stat[x.id]=o===0?1:0;show(false);$('#next,#end')?.focus({preventScroll:true});$('.why').scrollIntoView({block:'nearest'})}else{x.pick=o;show(false);$(`[data-o="${o}"]`)?.focus({preventScroll:true})}}
+const go=i=>{const r=S.run;if(i>=0&&i<r.items.length){r.i=i;ask='';show()}};
+const acts={learn:()=>start('learn',mix(pool())),exam:()=>start('exam',pickExam(S.n)),fix:()=>start('learn',mix(wrong())),fixrun:()=>start('learn',mix(S.run.items.filter(x=>!good(x)).map(x=>x.id))),
+ all(){S.topics=S.topics.length===TOPICS.length?[]:TOPICS.map((_,i)=>i);keep('all')},home(){S.run=null;show()},
+ stop(){if(S.run.mode==='exam'){ask='stop';show(false);$('#askno').focus()}else{S.run=null;show()}},stopyes(){S.run=null;ask='';show()},askno(){ask='';show(false)},
+ reset(){ask='reset';keep('askno')},resetyes(){S.stat={};S.best=null;ask='';show()},
+ prev:()=>go(S.run.i-1),next:()=>go(S.run.i+1),endyes:finish,end(){if(S.run.items.some(x=>x.pick===null)){ask='end';show(false);$('#askno').focus();$('#askno').scrollIntoView({block:'nearest'})}else finish()}};
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.o)pick(+b.dataset.o);else if(b.dataset.i)go(+b.dataset.i);else acts[b.id]?.()});
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset.t){const i=+t.dataset.t;S.topics=t.checked?[...S.topics,i].sort((a,b)=>a-b):S.topics.filter(x=>x!==i)}else S[t.id]=+t.value;keep(t.id)});
+addEventListener('keydown',e=>{const r=S.run;if(!r||r.done||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-4]$/.test(e.key))pick(r.items[r.i].ord[e.key-1]);else if(e.key==='ArrowRight')go(r.i+1);else if(e.key==='ArrowLeft')go(r.i-1)});
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(d=>{load(d);show(false)});else show(false);
+}</script></body></html>
